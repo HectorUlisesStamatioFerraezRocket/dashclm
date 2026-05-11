@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rocketcode — Métricas CLM</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navegación">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <i class="bx bxs-rocket brand__icon"></i>
+        </div>
+        <div class="brand__lockup">
+          <span class="brand__name">Rocketcode</span>
+          <span class="brand__scope">Panel · CLM</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" role="tablist" aria-label="Vistas">
+        <button type="button" class="sidebar__tab is-active" role="tab" aria-selected="true" data-panel="operacion">
+          <span class="sidebar__tab-k">01</span>
+          <span class="sidebar__tab-t">Operación</span>
+          <span class="sidebar__tab-d">Cartera, flujo y volumen</span>
+        </button>
+        <button type="button" class="sidebar__tab" role="tab" aria-selected="false" data-panel="producto">
+          <span class="sidebar__tab-k">02</span>
+          <span class="sidebar__tab-t">Usuarios</span>
+          <span class="sidebar__tab-d">Roles y composición</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar__titles">
+          <h1 class="topbar__title" id="view-title">Operación del flujo</h1>
+          <p class="topbar__subtitle" id="view-desc">Corte actual del portafolio, volumen reciente y señales del flujo.</p>
+        </div>
+      </header>
+
+      <div class="scroll">
+        <section id="panel-operacion" class="view is-visible" role="tabpanel">
+          <div class="hero hero--king">
+            <div class="hero__copy">
+              <p class="eyebrow">Corte actual</p>
+              <h2 class="hero__title">Solicitudes cerradas del portafolio</h2>
+              <div class="hero__metric">
+                <span class="hero__num">538</span>
+                <span class="hero__unit">casos</span>
+              </div>
+              <div class="hero__chips">
+                <span class="chip chip--good">104 vivas en proceso</span>
+                <span class="chip chip--neutral">464 muertas o canceladas</span>
+              </div>
+            </div>
+            <div class="hero__viz">
+              <span class="hero__viz-label">Volumen reciente (meses)</span>
+              <div class="chart-wrap chart-wrap--spark chart-wrap--hero">
+                <canvas id="chart-e2e" aria-label="Tendencia de volumen"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <section class="block" aria-labelledby="op-h1">
+            <div class="block__head">
+              <h3 class="block__title" id="op-h1">Salud operativa</h3>
+              <p class="block__lede">Transición dominante del flujo, volumen reciente y cancelación por inactividad.</p>
+            </div>
+            <div class="tiles tiles--3">
+              <article class="tile">
+                <p class="tile__label">Transición dominante</p>
+                <p class="tile__value">143<span class="tile__suffix"> mov.</span></p>
+                <p class="tile__delta">Asignado → Revisión CI · abr 2026</p>
+                <div class="chart-wrap chart-wrap--mini"><canvas id="chart-sla"></canvas></div>
+              </article>
+              <article class="tile">
+                <p class="tile__label">Contratos en el período</p>
+                <p class="tile__value">21</p>
+                <p class="tile__delta">▼ -83.6% vs período anterior</p>
+                <div class="chart-wrap chart-wrap--mini"><canvas id="chart-volumen"></canvas></div>
+              </article>
+              <article class="tile tile--invert">
+                <p class="tile__label">Canceladas por inactividad</p>
+                <p class="tile__value">17</p>
+                <p class="tile__delta">▼ -63.8% vs período anterior · menos es mejor</p>
+                <div class="chart-wrap chart-wrap--mini"><canvas id="chart-cancel"></canvas></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="block" aria-labelledby="op-h2">
+            <div class="block__head">
+              <h3 class="block__title" id="op-h2">Portafolio y capacidad</h3>
+              <p class="block__lede">Lecturas directas de BD e inferencias simples con base en la cartera y los roles.</p>
+            </div>
+            <div class="tiles tiles--2">
+              <article class="tile tile--spotlight">
+                <p class="tile__label">Solicitudes vivas</p>
+                <p class="tile__value">104<span class="tile__suffix"> casos</span></p>
+                <p class="tile__hint">9.4% del universo clasificado</p>
+                <span class="pill pill--accent">538 cerradas · 464 muertas</span>
+              </article>
+              <article class="tile">
+                <p class="tile__label">Usuarios por rol</p>
+                <p class="tile__value">230<span class="tile__suffix"> usuarios</span></p>
+                <p class="tile__hint">162 CI · 39 apoderados · 28 núcleo operativo</p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="panel-producto" class="view" role="tabpanel">
+          <section class="block" aria-labelledby="pr-h1">
+            <div class="block__head">
+              <h3 class="block__title" id="pr-h1">Base de usuarios</h3>
+              <p class="block__lede">Usuarios registrados por rol; fotografía actual de la base disponible.</p>
+            </div>
+            <article class="panel-card">
+              <div class="panel-card__intro">
+                <div class="panel-card__row">
+                  <p class="tile__label">Usuarios registrados</p>
+                  <span class="pill pill--good">6 roles con usuarios</span>
+                </div>
+                <p class="panel-card__big">230 <span class="panel-card__unit">personas</span></p>
+                <p class="tile__hint">Distribución actual obtenida desde T_USUARIOS</p>
+              </div>
+              <div class="chart-wrap chart-wrap--mau"><canvas id="chart-mau-roles"></canvas></div>
+            </article>
+          </section>
+
+          <section class="block" aria-labelledby="pr-h2">
+            <div class="block__head">
+              <h3 class="block__title" id="pr-h2">Composición del portafolio</h3>
+              <p class="block__lede">Distribución sobre 1,106 solicitudes clasificadas en cerradas, muertas y vivas.</p>
+            </div>
+            <article class="panel-card panel-card--split">
+              <div class="panel-card__col">
+                <p class="tile__label">Distribución actual</p>
+                <p class="tile__hint">Corte actual del portafolio por clasificación</p>
+                <div class="soc-table" id="soc-table"></div>
+              </div>
+              <div class="chart-wrap chart-wrap--soc"><canvas id="chart-sociedades"></canvas></div>
+            </article>
+          </section>
+
+          <section class="block" aria-labelledby="pr-h3">
+            <div class="block__head">
+              <h3 class="block__title" id="pr-h3">Lecturas inferidas</h3>
+              <p class="block__lede">Proxies simples construidos a partir de roles y composición actual.</p>
+            </div>
+            <div class="tiles tiles--3">
+              <article class="tile">
+                <p class="tile__label">Cliente interno en la base</p>
+                <p class="tile__value">70.4<span class="tile__suffix">%</span></p>
+                <p class="tile__hint">162 de 230 usuarios registrados</p>
+                <span class="pill pill--ghost">Rol predominante</span>
+              </article>
+              <article class="tile">
+                <p class="tile__label">Apoderados registrados</p>
+                <p class="tile__value">39<span class="tile__suffix"> usuarios</span></p>
+                <p class="tile__hint">17.0% de la base total</p>
+              </article>
+              <article class="tile tile--spotlight">
+                <p class="tile__label">Núcleo operativo</p>
+                <p class="tile__value">28<span class="tile__suffix"> usuarios</span></p>
+                <p class="tile__hint">AT + Abogado + Control de proveedores</p>
+                <span class="pill pill--accent">12.2% de la base</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="block" aria-labelledby="pr-h4">
+            <div class="block__head">
+              <h3 class="block__title" id="pr-h4">Salud del portafolio</h3>
+              <p class="block__lede">Balance actual entre cerradas, vivas y muertas en el universo clasificado.</p>
+            </div>
+            <article class="panel-card panel-card--center">
+              <div class="panel-card__intro panel-card__intro--inline">
+                <p class="tile__label">Cerradas / total</p>
+                <p class="panel-card__big">538 <span class="panel-card__slash">/</span> 1106 <span class="panel-card__pct">48.6%</span></p>
+                <p class="tile__hint">104 vivas y 464 muertas o canceladas</p>
+              </div>
+              <div class="chart-wrap chart-wrap--donut"><canvas id="chart-features"></canvas></div>
+            </article>
+          </section>
+        </section>
+      </div>
+
+      <footer class="foot">
+        <span>Rocketcode Pro · métricas de proceso y producto</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
