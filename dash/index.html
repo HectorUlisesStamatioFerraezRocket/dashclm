@@ -34,6 +34,11 @@
           <span class="sidebar__tab-t">Usuarios</span>
           <span class="sidebar__tab-d">Roles y composición</span>
         </button>
+        <button type="button" class="sidebar__tab" role="tab" aria-selected="false" data-panel="plataforma">
+          <span class="sidebar__tab-k">03</span>
+          <span class="sidebar__tab-t">Plataforma</span>
+          <span class="sidebar__tab-d">Alcance, volumen y producto</span>
+        </button>
       </nav>
     </aside>
 
@@ -189,6 +194,88 @@
               </div>
               <div class="chart-wrap chart-wrap--donut"><canvas id="chart-features"></canvas></div>
             </article>
+          </section>
+        </section>
+
+        <section id="panel-plataforma" class="view" role="tabpanel">
+          <div class="hero hero--king">
+            <div class="hero__copy">
+              <p class="eyebrow">Resumen de plataforma</p>
+              <h2 class="hero__title">Solicitudes en el sistema</h2>
+              <div class="hero__metric">
+                <span class="hero__num">1,322</span>
+                <span class="hero__unit">solicitudes</span>
+              </div>
+              <div class="hero__chips">
+                <span class="chip chip--good">581 concluidas</span>
+                <span class="chip chip--neutral">43.9% del total registrado</span>
+              </div>
+            </div>
+            <div class="hero__viz hero__viz--stats">
+              <span class="hero__viz-label">Indicadores clave</span>
+              <ul class="kpi-list" aria-label="Métricas de plataforma">
+                <li class="kpi-list__item">
+                  <i class="bx bx-desktop kpi-list__icon" aria-hidden="true"></i>
+                  <span class="kpi-list__val">40</span>
+                  <span class="kpi-list__lbl">pantallas</span>
+                </li>
+                <li class="kpi-list__item">
+                  <i class="bx bx-user kpi-list__icon" aria-hidden="true"></i>
+                  <span class="kpi-list__val">231</span>
+                  <span class="kpi-list__lbl">usuarios</span>
+                </li>
+                <li class="kpi-list__item">
+                  <i class="bx bx-shield-quarter kpi-list__icon" aria-hidden="true"></i>
+                  <span class="kpi-list__val">6</span>
+                  <span class="kpi-list__lbl">roles</span>
+                </li>
+                <li class="kpi-list__item">
+                  <i class="bx bx-code-alt kpi-list__icon" aria-hidden="true"></i>
+                  <span class="kpi-list__val">230</span>
+                  <span class="kpi-list__lbl">funcionalidades</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <section class="block" aria-labelledby="pl-h1">
+            <div class="block__head">
+              <h3 class="block__title" id="pl-h1">Alcance del producto</h3>
+              <p class="block__lede">Volumen acumulado, cobertura de interfaz, base de usuarios y entregables funcionales del CLM.</p>
+            </div>
+            <div class="tiles tiles--6">
+              <article class="tile">
+                <p class="tile__label">Pantallas</p>
+                <p class="tile__value">40</p>
+                <p class="tile__hint">Vistas y flujos disponibles en la aplicación</p>
+              </article>
+              <article class="tile tile--spotlight">
+                <p class="tile__label">Solicitudes en la plataforma</p>
+                <p class="tile__value">1,322</p>
+                <p class="tile__hint">Registros totales en el sistema</p>
+                <span class="pill pill--accent">Universo completo</span>
+              </article>
+              <article class="tile">
+                <p class="tile__label">Solicitudes concluidas</p>
+                <p class="tile__value">581</p>
+                <p class="tile__hint">43.9% del total de solicitudes</p>
+              </article>
+              <article class="tile">
+                <p class="tile__label">Usuarios en la plataforma</p>
+                <p class="tile__value">231<span class="tile__suffix"> personas</span></p>
+                <p class="tile__hint">Cuentas activas en el ecosistema CLM</p>
+              </article>
+              <article class="tile">
+                <p class="tile__label">Roles en la plataforma</p>
+                <p class="tile__value">6</p>
+                <p class="tile__hint">Perfiles de acceso configurados</p>
+              </article>
+              <article class="tile tile--invert">
+                <p class="tile__label">Funcionalidades desarrolladas</p>
+                <p class="tile__value">230</p>
+                <p class="tile__hint">Capacidades implementadas en el producto</p>
+              </article>
+            </div>
           </section>
         </section>
       </div>

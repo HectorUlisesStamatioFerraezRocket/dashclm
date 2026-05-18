@@ -30,6 +30,7 @@
     const buttons = document.querySelectorAll(".sidebar__tab[data-panel]");
     const operacion = document.getElementById("panel-operacion");
     const producto = document.getElementById("panel-producto");
+    const plataforma = document.getElementById("panel-plataforma");
 
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -40,17 +41,23 @@
         });
         var title = document.getElementById("view-title");
         var desc = document.getElementById("view-desc");
+        operacion.classList.toggle("is-visible", id === "operacion");
+        producto.classList.toggle("is-visible", id === "producto");
+        if (plataforma) plataforma.classList.toggle("is-visible", id === "plataforma");
+
         if (id === "operacion") {
-          operacion.classList.add("is-visible");
-          producto.classList.remove("is-visible");
           if (title) title.textContent = "Operación del flujo";
           if (desc) {
             desc.textContent =
               "Corte actual del portafolio, volumen reciente y señales del flujo.";
           }
+        } else if (id === "plataforma") {
+          if (title) title.textContent = "Alcance de la plataforma";
+          if (desc) {
+            desc.textContent =
+              "Volumen acumulado, pantallas, usuarios, roles y funcionalidades del CLM.";
+          }
         } else {
-          producto.classList.add("is-visible");
-          operacion.classList.remove("is-visible");
           if (title) title.textContent = "Base de usuarios";
           if (desc) {
             desc.textContent =
